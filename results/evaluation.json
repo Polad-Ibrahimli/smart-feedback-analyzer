@@ -1,0 +1,501 @@
+{
+  "baseline": {
+    "scores": {
+      "evaluated": 20,
+      "failed": 0,
+      "sentiment_accuracy": 0.6,
+      "sentiment_correct": "12/20",
+      "topic_exact_match": 0.9,
+      "topic_precision": 0.929,
+      "topic_recall": 1.0,
+      "topic_f1": 0.963,
+      "sarcasm_correct": "0/4",
+      "confusion_matrix": {
+        "positive": {
+          "positive": 6,
+          "neutral": 0,
+          "negative": 1
+        },
+        "neutral": {
+          "positive": 1,
+          "neutral": 4,
+          "negative": 1
+        },
+        "negative": {
+          "positive": 2,
+          "neutral": 3,
+          "negative": 2
+        }
+      }
+    },
+    "mistakes": [
+      {
+        "text": "Çatdırılma çox gecikdi, amma məhsul keyfiyyətlidir.",
+        "expected": {
+          "sentiment": "neutral",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        }
+      },
+      {
+        "text": "Əla, sifarişim cəmi 3 həftəyə gəldi.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery"
+          ]
+        },
+        "got": {
+          "sentiment": "positive",
+          "topics": [
+            "delivery"
+          ]
+        }
+      },
+      {
+        "text": "Kuryer zəng etmədən gəldi, bağlamanı qapının ağzına qoyub getdi.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery"
+          ]
+        },
+        "got": {
+          "sentiment": "neutral",
+          "topics": [
+            "delivery",
+            "service"
+          ]
+        }
+      },
+      {
+        "text": "Məhsul pis deyil, amma çatdırılma 10 gün çəkdi.",
+        "expected": {
+          "sentiment": "neutral",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "positive",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        }
+      },
+      {
+        "text": "Möhtəşəm xidmət! Sifarişi ləğv etmək üçün 5 dəfə zəng etdim, heç kim cavab vermədi.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "service"
+          ]
+        },
+        "got": {
+          "sentiment": "neutral",
+          "topics": [
+            "service"
+          ]
+        }
+      },
+      {
+        "text": "Super keyfiyyət, bir həftəyə xarab oldu. Təşəkkürlər.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "positive",
+          "topics": [
+            "quality"
+          ]
+        }
+      },
+      {
+        "text": "Yeah, perfect, the jacket arrived without a zipper.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "neutral",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        }
+      },
+      {
+        "text": "Çox bahadır, amma keyfiyyətinə görə dəyər.",
+        "expected": {
+          "sentiment": "positive",
+          "topics": [
+            "price",
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "negative",
+          "topics": [
+            "price",
+            "quality"
+          ]
+        }
+      }
+    ]
+  },
+  "gemini": {
+    "models_used": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "scores": {
+      "evaluated": 20,
+      "failed": 0,
+      "sentiment_accuracy": 1.0,
+      "sentiment_correct": "20/20",
+      "topic_exact_match": 0.85,
+      "topic_precision": 0.897,
+      "topic_recall": 1.0,
+      "topic_f1": 0.945,
+      "sarcasm_correct": "4/4",
+      "confusion_matrix": {
+        "positive": {
+          "positive": 7,
+          "neutral": 0,
+          "negative": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "neutral": 6,
+          "negative": 0
+        },
+        "negative": {
+          "positive": 0,
+          "neutral": 0,
+          "negative": 7
+        }
+      }
+    },
+    "mistakes": [
+      {
+        "text": "Kuryer zəng etmədən gəldi, bağlamanı qapının ağzına qoyub getdi.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery"
+          ]
+        },
+        "got": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery",
+            "service"
+          ]
+        },
+        "confidence": 0.9,
+        "reason": "The customer complained about the courier delivering without calling and leaving the package at the door."
+      },
+      {
+        "text": "Super keyfiyyət, bir həftəyə xarab oldu. Təşəkkürlər.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        },
+        "confidence": 0.9,
+        "reason": "The review uses sarcastic praise for quality while complaining that the product broke in a week."
+      },
+      {
+        "text": "Yeah, perfect, the jacket arrived without a zipper.",
+        "expected": {
+          "sentiment": "negative",
+          "topics": [
+            "quality"
+          ]
+        },
+        "got": {
+          "sentiment": "negative",
+          "topics": [
+            "delivery",
+            "quality"
+          ]
+        },
+        "confidence": 0.9,
+        "reason": "The customer uses sarcastic praise to complain about a defective jacket missing a zipper."
+      }
+    ],
+    "predictions": [
+      {
+        "text": "Çatdırılma çox gecikdi, amma məhsul keyfiyyətlidir.",
+        "sentiment": "neutral",
+        "topics": [
+          "delivery",
+          "quality"
+        ],
+        "confidence": 0.9,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The review expresses mixed feelings with a late delivery offset by good product quality.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Əla, sifarişim cəmi 3 həftəyə gəldi.",
+        "sentiment": "negative",
+        "topics": [
+          "delivery"
+        ],
+        "confidence": 0.9,
+        "sarcasm": true,
+        "language": "az",
+        "reason": "The customer is using sarcastic praise to complain about a very slow delivery time of 3 weeks.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Telefon çox sürətli işləyir, batareyası da uzun gedir.",
+        "sentiment": "positive",
+        "topics": [
+          "quality"
+        ],
+        "confidence": 0.9,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer is satisfied with the phone's speed and battery life.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Bu qədər pula belə zəif məhsul? Heç vaxt bir də almaram.",
+        "sentiment": "negative",
+        "topics": [
+          "price",
+          "quality"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer is unhappy with the poor quality relative to the high price paid.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Kuryer zəng etmədən gəldi, bağlamanı qapının ağzına qoyub getdi.",
+        "sentiment": "negative",
+        "topics": [
+          "delivery",
+          "service"
+        ],
+        "confidence": 0.9,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer complained about the courier delivering without calling and leaving the package at the door.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Operator problemimi 2 dəqiqəyə həll etdi, təşəkkürlər!",
+        "sentiment": "positive",
+        "topics": [
+          "service"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer praises the operator for solving the problem quickly.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Qiyməti normaldır, nə ucuz, nə baha.",
+        "sentiment": "neutral",
+        "topics": [
+          "price"
+        ],
+        "confidence": 0.9,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer expresses a neutral opinion about the price, stating it is neither cheap nor expensive.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Məhsul pis deyil, amma çatdırılma 10 gün çəkdi.",
+        "sentiment": "neutral",
+        "topics": [
+          "quality",
+          "delivery"
+        ],
+        "confidence": 0.9,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The review expresses mixed feelings with an okay product quality but slow delivery.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Möhtəşəm xidmət! Sifarişi ləğv etmək üçün 5 dəfə zəng etdim, heç kim cavab vermədi.",
+        "sentiment": "negative",
+        "topics": [
+          "service"
+        ],
+        "confidence": 0.5,
+        "sarcasm": true,
+        "language": "az",
+        "reason": "The customer uses positive words sarcastically to complain about unanswered support calls.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Super keyfiyyət, bir həftəyə xarab oldu. Təşəkkürlər.",
+        "sentiment": "negative",
+        "topics": [
+          "quality",
+          "delivery"
+        ],
+        "confidence": 0.9,
+        "sarcasm": true,
+        "language": "az",
+        "reason": "The review uses sarcastic praise for quality while complaining that the product broke in a week.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Endirim zamanı aldım, çox sərfəli oldu.",
+        "sentiment": "positive",
+        "topics": [
+          "price"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer expresses satisfaction with the price during a discount.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Sifariş nömrəm 45821.",
+        "sentiment": "neutral",
+        "topics": [],
+        "confidence": 0.3,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The review only contains an order number without expressing any sentiment or opinion.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Qablaşdırma çox səliqəli idi, məhsul da şəkildəki kimidir.",
+        "sentiment": "positive",
+        "topics": [
+          "quality",
+          "delivery"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer is satisfied with both the neat packaging and the quality matching the picture.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Satıcı kobud danışdı, amma məhsul yaxşıdır.",
+        "sentiment": "neutral",
+        "topics": [
+          "service",
+          "quality"
+        ],
+        "confidence": 0.85,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The review has mixed sentiment with a rude seller but a good product.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Fast shipping and a great price, highly recommend!",
+        "sentiment": "positive",
+        "topics": [
+          "delivery",
+          "price"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "en",
+        "reason": "The customer expresses clear satisfaction with both the fast shipping and the great price.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Customer support never replied to my emails.",
+        "sentiment": "negative",
+        "topics": [
+          "service"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "en",
+        "reason": "The customer is complaining that support did not reply to their emails.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Цена хорошая, качество отличное.",
+        "sentiment": "positive",
+        "topics": [
+          "price",
+          "quality"
+        ],
+        "confidence": 1.0,
+        "sarcasm": false,
+        "language": "ru",
+        "reason": "The customer explicitly praises both the price and the quality of the product.",
+        "model": "gemini-3.1-flash-lite"
+      },
+      {
+        "text": "Yeah, perfect, the jacket arrived without a zipper.",
+        "sentiment": "negative",
+        "topics": [
+          "quality",
+          "delivery"
+        ],
+        "confidence": 0.9,
+        "sarcasm": true,
+        "language": "en",
+        "reason": "The customer uses sarcastic praise to complain about a defective jacket missing a zipper.",
+        "model": "gemini-3.5-flash-lite"
+      },
+      {
+        "text": "Ok.",
+        "sentiment": "neutral",
+        "topics": [],
+        "confidence": 0.4,
+        "sarcasm": false,
+        "language": "en",
+        "reason": "The review is too short and ambiguous to determine a specific sentiment or topic.",
+        "model": "gemini-3.1-flash-lite"
+      },
+      {
+        "text": "Çox bahadır, amma keyfiyyətinə görə dəyər.",
+        "sentiment": "positive",
+        "topics": [
+          "price",
+          "quality"
+        ],
+        "confidence": 0.95,
+        "sarcasm": false,
+        "language": "az",
+        "reason": "The customer acknowledges the high price but concludes that the product quality justifies the cost.",
+        "model": "gemini-3.1-flash-lite"
+      }
+    ]
+  }
+}
